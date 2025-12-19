@@ -1,0 +1,24 @@
+<nav class="navbar">
+    <div class="container">
+      <div class="navbar-content">
+        <a class="navbar-brand" routerLink="/dashboard">Viamatica Cines</a>
+        <ul class="navbar-nav">
+          <li>
+            <a class="nav-link" routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+          </li>
+          <li>
+            <a class="nav-link" routerLink="/mantenimiento/peliculas" routerLinkActive="active">Películas</a>
+          </li>
+          <li>
+            <a class="nav-link" routerLink="/mantenimiento/salas" routerLinkActive="active">Salas</a>
+          </li>
+          <li>
+            <a class="nav-link" routerLink="/mantenimiento/asignaciones" routerLinkActive="active">Asignar</a>
+          </li>
+          <li>
+            <button class="btn btn-outline btn-sm" style="color: var(--white); border-color: var(--gray);" (click)="logout()">Cerrar Sesión</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>

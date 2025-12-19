@@ -1,0 +1,50 @@
+<div class="container" style="margin-top: 2rem;">
+  <div class="flex justify-center">
+      <div style="width: 100%; max-width: 600px;">
+          <div class="card">
+              <div class="card-header" style="background-color: var(--dark); color: var(--white); border-radius: var(--border-radius) var(--border-radius) 0 0; margin: -1.5rem -1.5rem 1.5rem -1.5rem; padding: 1.5rem; border: none;">
+                  <h5 style="margin: 0;">Asignar Película a Sala</h5>
+              </div>
+              <div class="card-body">
+                  <form (ngSubmit)="asignar()">
+                      
+                      <div class="form-group">
+                          <label class="form-label">Seleccione Sala</label>
+                          <select class="form-select" [(ngModel)]="asignacion.idSala" name="sala" required>
+                              <option value="0" disabled selected>-- Seleccione una sala --</option>
+                              <option *ngFor="let sala of salas" [value]="sala.idSala">
+                                  {{ sala.nombre }} ({{ sala.estado }})
+                              </option>
+                          </select>
+                      </div>
+
+                      <div class="form-group">
+                          <label class="form-label">Seleccione Película</label>
+                          <select class="form-select" [(ngModel)]="asignacion.idPelicula" name="pelicula" required>
+                              <option value="0" disabled selected>-- Seleccione una película --</option>
+                              <option *ngFor="let peli of peliculas" [value]="peli.idPelicula">
+                                  {{ peli.nombre }} ({{ peli.duracion }} min)
+                              </option>
+                          </select>
+                      </div>
+
+                      <div class="grid grid-cols-2 gap-4">
+                          <div class="form-group">
+                              <label class="form-label">Fecha Inicio</label>
+                              <input type="date" class="form-control" [(ngModel)]="asignacion.fechaInicio" name="fInicio" required>
+                          </div>
+                          <div class="form-group">
+                              <label class="form-label">Fecha Fin</label>
+                              <input type="date" class="form-control" [(ngModel)]="asignacion.fechaFin" name="fFin" required>
+                          </div>
+                      </div>
+
+                      <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1.5rem;">
+                          <button type="submit" class="btn btn-success" style="font-size: 1rem; padding: 0.75rem 1.5rem;">Realizar Asignación</button>
+                      </div>
+                  </form>
+              </div>
+          </div>
+      </div>
+  </div>
+</div>

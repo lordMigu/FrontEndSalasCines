@@ -1,0 +1,65 @@
+<div class="container" style="margin-top: 2rem;">
+  <div class="flex justify-between items-center mb-4">
+      <h2>Gestión de Salas</h2>
+      <button class="btn btn-primary" (click)="abrirModal()">Nueva Sala</button>
+  </div>
+
+  <div class="table-container">
+      <table class="table">
+          <thead>
+              <tr>
+                  <th>ID</th>
+                  <th>Nombre</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr *ngFor="let sala of salas">
+                  <td>{{ sala.idSala }}</td>
+                  <td>{{ sala.nombre }}</td>
+                  <td>
+                      <span class="badge" 
+                            [ngClass]="sala.estado === 'ABIERTO' ? 'bg-success' : 'bg-secondary'">
+                          {{ sala.estado }}
+                      </span>
+                  </td>
+                  <td>
+                      <button class="btn btn-sm btn-outline" style="margin-right: 0.5rem;" (click)="abrirModal(sala)">Editar</button>
+                      <button class="btn btn-sm btn-danger" (click)="eliminar(sala.idSala!)">Eliminar</button>
+                  </td>
+              </tr>
+          </tbody>
+      </table>
+  </div>
+</div>
+
+<div class="modal" [style.display]="mostrarModal ? 'flex' : 'none'">
+<div class="modal-dialog">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h5 class="modal-title">{{ modoEdicion ? 'Editar Sala' : 'Nueva Sala' }}</h5>
+      <button type="button" class="btn-close" (click)="cerrarModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <form>
+          <div class="form-group">
+              <label class="form-label">Nombre de la Sala</label>
+              <input type="text" class="form-control" [(ngModel)]="salaSeleccionada.nombre" name="nombre">
+          </div>
+          <div class="form-group">
+              <label class="form-label">Estado</label>
+              <select class="form-select" [(ngModel)]="salaSeleccionada.estado" name="estado">
+                  <option value="ABIERTO">ABIERTO</option>
+                  <option value="CERRADO">CERRADO</option>
+              </select>
+          </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline" (click)="cerrarModal()">Cancelar</button>
+      <button type="button" class="btn btn-primary" (click)="guardar()">Guardar Cambios</button>
+    </div>
+  </div>
+</div>
+</div>

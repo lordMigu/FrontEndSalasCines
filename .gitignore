@@ -9,7 +9,12 @@
 # Node
 /node_modules
 npm-debug.log
+npm-debug.log.*
 yarn-error.log
+yarn-debug.log*
+yarn.lock
+lerna-debug.log*
+.pnpm-debug.log*
 
 # IDEs and editors
 .idea/
@@ -19,6 +24,7 @@ yarn-error.log
 *.launch
 .settings/
 *.sublime-workspace
+*.sublime-project
 
 # Visual Studio Code
 .vscode/*
@@ -28,15 +34,74 @@ yarn-error.log
 !.vscode/extensions.json
 .history/*
 
-# Miscellaneous
+# Angular
 /.angular/cache
+.angular/
+
+# Miscellaneous
 .sass-cache/
 /connect.lock
 /coverage
 /libpeerconnection.log
 testem.log
 /typings
+.nyc_output
 
 # System files
 .DS_Store
 Thumbs.db
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Build files
+*.tsbuildinfo
+
+# Package manager lock files (opcional - descomenta si no quieres subir lock files)
+# package-lock.json
+# yarn.lock
+
+# Logs
+logs
+*.log
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# parcel-bundler cache
+.cache
+.parcel-cache
+
+# Next.js (si se usa en el futuro)
+.next
+
+# Nuxt.js (si se usa en el futuro)
+.nuxt
+
+# Storybook build outputs
+.out
+.storybook-out
+
+# Temporary folders
+tmp/
+temp/

@@ -1,0 +1,29 @@
+<div class="container fade-in" style="margin-top: 2rem;">
+    <h2 class="mb-4">Panel de Control</h2>
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="card" style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: var(--white);">
+            <div class="card-body">
+                <h5 class="card-title" style="color: var(--white);">Total Salas</h5>
+                <h1 class="text-4xl font-bold" style="margin: 1rem 0;">{{ totalSalas }}</h1>
+                <p style="opacity: 0.9;">Salas registradas en el sistema</p>
+            </div>
+        </div>
+
+        <div class="card" style="background: linear-gradient(135deg, var(--success) 0%, var(--success-dark) 100%); color: var(--white);">
+            <div class="card-body">
+                <h5 class="card-title" style="color: var(--white);">Salas Disponibles</h5>
+                <h1 class="text-4xl font-bold" style="margin: 1rem 0;">{{ salasDisponibles }}</h1>
+                <p style="opacity: 0.9;">Salas con estado 'ABIERTO'</p>
+            </div>
+        </div>
+
+        <div class="card" style="background: linear-gradient(135deg, var(--warning) 0%, var(--warning-dark) 100%); color: var(--white);">
+            <div class="card-body">
+                <h5 class="card-title" style="color: var(--white);">Total Películas</h5>
+                <h1 class="text-4xl font-bold" style="margin: 1rem 0;">{{ totalPeliculas }}</h1>
+                <p style="opacity: 0.9;">Películas activas en catálogo</p>
+            </div>
+        </div>
+    </div>
+</div>
